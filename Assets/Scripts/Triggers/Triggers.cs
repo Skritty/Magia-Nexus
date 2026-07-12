@@ -4,8 +4,8 @@
 using System;
 
 public class Trigger_MovementDirectionCalc : Trigger<Trigger_MovementDirectionCalc, Entity> { }
-[Serializable] public class Trigger_PreHit : Trigger<Trigger_PreHit, Hit> { }
-[Serializable] public class Trigger_PostHit : Trigger<Trigger_PostHit, Hit> { }
+[Serializable] public class Trigger_PreHit : Trigger { }
+[Serializable] public class Trigger_PostHit : Trigger { }
 public class Trigger_Damage : Trigger<Trigger_Damage, DamageInstance> { }
 public class Trigger_Die : Trigger<Trigger_Die, DamageInstance> { }
 public class Trigger_ProjectilePierce : Trigger<Trigger_ProjectilePierce, Entity> { }

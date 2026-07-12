@@ -19,7 +19,7 @@ public class Mechanic_Inventory : Mechanic
 {
     public override void Initialize()
     {
-        Owner.GetStat<Stat_Equipment_Body>().Value?.OnGained(Owner);
-        Owner.GetStat<Stat_Equipment_Back>().Value?.OnGained(Owner);
+        Owner.Stat<Stat_Equipment_Body>().Value?.OnGained(Owner);
+        Owner.Stat<Stat_Equipment_Back>().Value?.OnGained(Owner);
     }
 }

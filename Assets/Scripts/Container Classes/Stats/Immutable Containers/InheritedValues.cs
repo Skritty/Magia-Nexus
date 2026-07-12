@@ -13,9 +13,9 @@ public class InheritFromParent<T> : ImmutableContainer<T>
 
     public override T Solve() 
     {
-        Entity owner = "statContextData".GetStat<StatContext_EntityOwner>().Value;
+        Entity owner = "statContextData".Stat<StatContext_EntityOwner>().Value;
         if (owner == null) return default;
-        return _value = owner.GetStat<Stat_Parent>().Value.GetStat(referenceStat).Value;
+        return _value = owner.Stat<Stat_Parent>().Value.GetStat(referenceStat).Value;
     } 
 }
 
@@ -29,7 +29,7 @@ public class InheritFromStat<T> : ImmutableContainer<T>
 
     public override T Solve()
     {
-        Entity owner = "statContextData".GetStat<StatContext_EntityOwner>().Value;
+        Entity owner = "statContextData".Stat<StatContext_EntityOwner>().Value;
         if (owner == null) return default;
         return _value = owner.GetStat(referenceStat).Value;
     }

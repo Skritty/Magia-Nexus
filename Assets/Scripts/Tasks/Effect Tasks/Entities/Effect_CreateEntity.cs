@@ -20,7 +20,7 @@ public class Effect_CreateEntity : EffectTask
 
     protected virtual IEnumerator SpawnEntity(Entity Owner, Entity Target, float multiplier, bool triggered)
     {
-        Create(Owner, Target, multiplier, triggered, 0).GetStat<Mechanic_Skills>().Tick();
+        Create(Owner, Target, multiplier, triggered, 0).Stat<Mechanic_Skills>().Tick();
         yield return null;
     }
 
@@ -29,20 +29,20 @@ public class Effect_CreateEntity : EffectTask
         Entity spawnedEntity = GameObject.Instantiate(entity, spawnOnTarget ? Target.transform.position : Owner.transform.position, Quaternion.identity);
         spawnedEntity.gameObject.SetActive(true);
         spawnedEntity.gameObject.name = spawnedEntity.gameObject.name + id;
-        spawnedEntity.GetStat<Stat_PlayerCharacter>().Value = Owner;
+        spawnedEntity.Stat<Stat_PlayerCharacter>().Value = Owner;
 
-        spawnedEntity.GetStat<Stat_Faction>().Add(Owner.GetStat<Stat_Faction>());
+        spawnedEntity.Stat<Stat_Faction>().Add(Owner.Stat<Stat_Faction>());
         //spawnedEntity.GetStat<Stat_DamageDealt>().Add(Owner.GetStat<Stat_DamageDealt>());
         switch (movementTarget)
         {
             case EffectTargetSelector.Owner:
-                Stats.GetStat<Stat_Targets>(spawnedEntity).Add(Owner);
+                Stats.Stat<Stat_Targets>(spawnedEntity).Add(Owner);
                 break;
             case EffectTargetSelector.Target:
-                Stats.GetStat<Stat_Targets>(spawnedEntity).Add(Target);
+                Stats.Stat<Stat_Targets>(spawnedEntity).Add(Target);
                 break;
         }
-        spawnedEntity.GetStat<Mechanic_Movement>().facingDir = (Target.transform.position - Owner.transform.position).normalized;
+        spawnedEntity.Stat<Mechanic_Movement>().facingDir = (Target.transform.position - Owner.transform.position).normalized;
 
         return spawnedEntity;
     }

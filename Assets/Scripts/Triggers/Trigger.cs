@@ -7,29 +7,25 @@ using UnityEngine;
 [Serializable]
 public abstract class Trigger
 {
-    public System.Action<object> triggered;
+    public Action<object> triggered;
     /// <summary>
     /// Subscribes a method to this Trigger. Be sure to set conditionals and use the unsubscribe method that is returned.
     /// </summary>
     /// <param name="method"></param>
     /// <param name="order">Lower numbers will happen earlier in trigger order</param>
     /// <returns>Unsubscribe action</returns>
-    public abstract System.Action SubscribeToTasks<Owner>(Owner owner, object bindingObject, int order = 0, bool triggerOnce = false);
-}
+    //public Action SubscribeToTasks<Owner>(Owner owner, object bindingObject, int order = 0, bool triggerOnce = false) { }
 
-public abstract class Trigger<Endpoint, T> : Trigger
-{
-    public System.Action<object, T> triggeredWithData;
     [SerializeReference]
-    public List<ITask<T>> tasks = new();
+    public List<ITask> tasks = new();
     protected static Dictionary<object, List<TriggerSubscription>> bindings = new();
     protected class TriggerSubscription
     {
-        public Action<T> method;
+        public Action<object> method;
         public int order = 0;
         public bool triggerOnce = false;
 
-        public TriggerSubscription(Action<T> method, int order = 0, bool triggerOnce = false)
+        public TriggerSubscription(Action<object> method, int order = 0, bool triggerOnce = false)
         {
             this.method = method;
             this.order = order;
@@ -37,21 +33,21 @@ public abstract class Trigger<Endpoint, T> : Trigger
         }
     }
 
-    public override System.Action SubscribeToTasks<Owner>(Owner owner, object bindingObject, int order = 0, bool triggerOnce = false)
+    public Action SubscribeToTasks(object bindingObject, int order = 0, bool triggerOnce = false)
     {
-        return SubscribeToTasks(owner, bindingObject, order, triggerOnce);
+        return SubscribeToTasks(bindingObject, order, triggerOnce);
     }
 
-    public System.Action SubscribeToTasks<Owner>(Owner owner, object bindingObject, int order, bool triggerOnce, params ITask<T>[] additionalTasks)
+    public Action SubscribeToTasks(object bindingObject, int order, bool triggerOnce, params ITask[] additionalTasks)
     {
-        return Subscribe(data => DoTriggerTasks(owner, data, additionalTasks), bindingObject, order, triggerOnce);
+        return Subscribe(data => DoTriggerTasks(source, data, additionalTasks), bindingObject, order, triggerOnce);
     }
 
-    private void DoTriggerTasks<Owner>(Owner owner, T data, params ITask<T>[] additionalTasks)
+    private void DoTriggerTasks<Owner>(object source, T data, params ITask<T>[] additionalTasks)
     {
-        foreach (ITask<T> task in tasks)
+        foreach (ITask task in tasks)
         {
-            if(task is ITaskOwned<Owner, T>)
+            if (task is ITaskOwned<Owner, T>)
             {
                 if (!(task as ITaskOwned<Owner, T>).DoTask(owner, data)) return;
             }
@@ -73,15 +69,17 @@ public abstract class Trigger<Endpoint, T> : Trigger
         }
         triggered?.Invoke(owner);
         triggeredWithData?.Invoke(owner, data);
+
+        
     }
 
     /// <summary>
     /// Subscribes a method to this Trigger. Be sure to set conditionals and use the unsubscribe method that is returned.
     /// </summary>
-    /// <param name="method"></param>
+    /// <param name="method">A method that takes in the trigger source object</param>
     /// <param name="order">Lower numbers will happen earlier in trigger order</param>
     /// <returns>Unsubscribe action</returns>
-    public static System.Action Subscribe(Action<T> method, object bindingObject = null, int order = 0, bool triggerOnce = false)
+    public static Action Subscribe(Action<object> method, object bindingObject = null, int order = 0, bool triggerOnce = false)
     {
         if (bindingObject == null)
         {
@@ -96,15 +94,15 @@ public abstract class Trigger<Endpoint, T> : Trigger
         bindings[bindingObject].Add(subscription);
         bindings[bindingObject].Sort((x, y) => x.order - y.order);
 
-        foreach(KeyValuePair<object, List<TriggerSubscription>> binding in bindings.ToArray())
+        foreach (KeyValuePair<object, List<TriggerSubscription>> binding in bindings.ToArray())
         {
-            if(binding.Key == null) bindings.Remove(binding.Key);
+            if (binding.Key == null) bindings.Remove(binding.Key);
         }
 
         return () => bindings[bindingObject].Remove(subscription);
     }
 
-    public static void Invoke(T data, params object[] bindingObjects)
+    public static void Invoke(object source, params object[] bindingObjects)
     {
         foreach (object bindingObject in bindingObjects.Distinct())
         {
@@ -113,7 +111,7 @@ public abstract class Trigger<Endpoint, T> : Trigger
             if (bindings.ContainsKey(bindingObject))
                 foreach (TriggerSubscription subscription in bindings[bindingObject].ToArray())
                 {
-                    subscription.method.Invoke(data);
+                    subscription.method.Invoke(source);
                     if (subscription.triggerOnce) bindings[bindingObject].Remove(subscription);
                 }
         }
@@ -121,8 +119,10 @@ public abstract class Trigger<Endpoint, T> : Trigger
         if (bindings.ContainsKey(0))
             foreach (TriggerSubscription subscription in bindings[0].ToArray())
             {
-                subscription.method.Invoke(data);
+                subscription.method.Invoke(source);
                 if (subscription.triggerOnce) bindings[0].Remove(subscription);
             }
     }
 }
+
+public class TestAction { }

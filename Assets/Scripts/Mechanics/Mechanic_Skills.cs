@@ -31,7 +31,7 @@ public class Mechanic_Skills : Mechanic
     public override void Initialize()
     {
         ConditionSetup();
-        Owner.GetStat<Stat_CurrentFocus>().Value = Owner.GetStat<Stat_MaximumFocus>().Value;
+        Owner.Stat<Stat_CurrentFocus>().Value = Owner.Stat<Stat_MaximumFocus>().Value;
     }
 
     public void ConditionSetup()
@@ -47,11 +47,11 @@ public class Mechanic_Skills : Mechanic
         }
         else
         {
-            foreach (SkillCondition condition in Owner.GetStat<Stat_SkillConditions>())
+            foreach (SkillCondition condition in Owner.Stat<Stat_SkillConditions>())
             {
                 cleanup += condition.condition.SubscribeToTasks(Owner, 0);
             }
-            foreach (SkillCondition condition in Owner.GetStat<Stat_SkillReactions>())
+            foreach (SkillCondition condition in Owner.Stat<Stat_SkillReactions>())
             {
                 cleanup += condition.condition.SubscribeToTasks(Owner, 0);
             }
@@ -73,30 +73,30 @@ public class Mechanic_Skills : Mechanic
         //if(queuedTrigger != null) Debug.Log($"{queuedTrigger.name} priority = {Owner.GetStat<Stat_SkillConditions>().IndexOf(queuedTrigger)} | " +
         //    $"{condition.name} priority = {Owner.GetStat<Stat_SkillConditions>().IndexOf(condition)}");
 
-        if (queuedTrigger != null && !Owner.GetStat<Stat_SkillConditions>().Contains(queuedTrigger) && Owner.GetStat<Stat_SkillConditions>().IndexOf(queuedTrigger) < Owner.GetStat<Stat_SkillConditions>().IndexOf(condition)) return;
+        if (queuedTrigger != null && !Owner.Stat<Stat_SkillConditions>().Contains(queuedTrigger) && Owner.Stat<Stat_SkillConditions>().IndexOf(queuedTrigger) < Owner.Stat<Stat_SkillConditions>().IndexOf(condition)) return;
         queuedTrigger = condition;
     }
 
     public override void Tick()
     {
-        if (Owner.GetStat<Stat_CurrentFocus>().Value == 0)
+        if (Owner.Stat<Stat_CurrentFocus>().Value == 0)
         {
-            Owner.GetStat<Stat_Stunned>().Add(new Modifier_Priority<bool>(value: true, priority: byte.MaxValue, tickDuration: (int)Owner.GetStat<Stat_FocusDepleationStunDuration>().Value + 1));
+            Owner.Stat<Stat_Stunned>().Add(new Modifier_Priority<bool>(value: true, priority: byte.MaxValue, tickDuration: (int)Owner.Stat<Stat_FocusDepleationStunDuration>().Value + 1));
         }
 
-        if (Owner.GetStat<Stat_Stunned>().Value)
+        if (Owner.Stat<Stat_Stunned>().Value)
         {
             if(activeSkill != null) EndSkill();
-            Owner.GetStat<Stat_CurrentFocus>().Value = Mathf.Clamp(Owner.GetStat<Stat_CurrentFocus>().Value + Owner.GetStat<Stat_FocusRecoveryRate>().Value * 0.5f / 50f, 0, Owner.GetStat<Stat_MaximumFocus>().Value);
+            Owner.Stat<Stat_CurrentFocus>().Value = Mathf.Clamp(Owner.Stat<Stat_CurrentFocus>().Value + Owner.Stat<Stat_FocusRecoveryRate>().Value * 0.5f / 50f, 0, Owner.Stat<Stat_MaximumFocus>().Value);
             return;
         }
 
         if(activeSkill == null)
         {
-            Owner.GetStat<Mechanic_Movement>().movementTargetPosition = Owner.transform.position;
+            Owner.Stat<Mechanic_Movement>().movementTargetPosition = Owner.transform.position;
         }
 
-        Owner.GetStat<Stat_CurrentFocus>().Value = Mathf.Clamp(Owner.GetStat<Stat_CurrentFocus>().Value + Owner.GetStat<Stat_FocusRecoveryRate>().Value / 50f, 0, Owner.GetStat<Stat_MaximumFocus>().Value);
+        Owner.Stat<Stat_CurrentFocus>().Value = Mathf.Clamp(Owner.Stat<Stat_CurrentFocus>().Value + Owner.Stat<Stat_FocusRecoveryRate>().Value / 50f, 0, Owner.Stat<Stat_MaximumFocus>().Value);
 
         if (activeSkill == null)
         {
@@ -123,7 +123,7 @@ public class Mechanic_Skills : Mechanic
             float cost = activeSkill.FocusCost(tick);
             if (!float.IsNaN(cost))
             {
-                Owner.GetStat<Stat_CurrentFocus>().Value = Mathf.Clamp(Owner.GetStat<Stat_CurrentFocus>().Value - cost, 0, Owner.GetStat<Stat_MaximumFocus>().Value);
+                Owner.Stat<Stat_CurrentFocus>().Value = Mathf.Clamp(Owner.Stat<Stat_CurrentFocus>().Value - cost, 0, Owner.Stat<Stat_MaximumFocus>().Value);
             }
 
             if (activeSkill.Tick(Owner, tick)) EndSkill();
@@ -134,7 +134,7 @@ public class Mechanic_Skills : Mechanic
 
     public bool TryStartSkill(Skill skill)
     {
-        if (conditionBindings[queuedTrigger].focusCost <= Owner.GetStat<Stat_CurrentFocus>().Value)
+        if (conditionBindings[queuedTrigger].focusCost <= Owner.Stat<Stat_CurrentFocus>().Value)
         {
             EndSkill();
             tick = 0;
@@ -165,7 +165,7 @@ public class Task_QueueSkill<T> : ITaskOwned<Entity, T>
     public bool DoTask(Entity owner, T data)
     {
         // ID: based on the index in Stat_SkillConditions
-        owner.GetStat<Mechanic_Skills>().QueueSkill(condition);
+        owner.Stat<Mechanic_Skills>().QueueSkill(condition);
         return true;
     }
 }

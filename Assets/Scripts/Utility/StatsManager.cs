@@ -28,7 +28,7 @@ public static class Stats
         }
     }
 
-    public static T GetStat<T>(this object boundObject, bool createAndBindOnDefault = true, bool useActivator = true)
+    public static T Stat<T>(this object boundObject, bool createAndBindOnDefault = true, bool useActivator = true)
     {
         return GetStat(boundObject, useActivator ? Activator.CreateInstance<T>() : default, createAndBindOnDefault);
     }
@@ -40,7 +40,7 @@ public static class Stats
         {
             bindingHash += boundObject.GetHashCode();
         }
-        return GetStat<T>(bindingHash, true, true);
+        return Stat<T>(bindingHash, true, true);
     }
 
     public static T GetStat<T>(this object boundObject, T existingInstance, bool createAndBindOnDefault = false)

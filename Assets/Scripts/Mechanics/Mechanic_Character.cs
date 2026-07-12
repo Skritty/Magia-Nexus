@@ -28,8 +28,8 @@ public class Mechanic_Character : Mechanic
     {
         
         viewer.character = Owner;
-        Owner.GetStat<Stat_Viewer>().Value = viewer;
-        Owner.GetStat<Stat_PlayerCharacter>().Value = Owner;
+        Owner.Stat<Stat_Viewer>().Value = viewer;
+        Owner.Stat<Stat_PlayerCharacter>().Value = Owner;
         Owner.name = viewer.viewerName;
         if (characterNamePlate != null)
             characterNamePlate.text = viewer.viewerName;

@@ -21,13 +21,13 @@ public class Targeting : ImmutableContainer<List<Entity>>
 
     public List<Entity> FindTargets(Entity owner)
     {
-        "statContextData".GetStat<StatContext_EntityOwner>().Value = owner;
+        "statContextData".Stat<StatContext_EntityOwner>().Value = owner;
         return Solve();
     }
 
     public override List<Entity> Solve()
     {
-        Entity owner = "statContextData".GetStat<StatContext_EntityOwner>().Value; // TODO: remove
+        Entity owner = "statContextData".Stat<StatContext_EntityOwner>().Value; // TODO: remove
         List<Entity> targets = new List<Entity>();
         _value = targets;
 
@@ -36,7 +36,7 @@ public class Targeting : ImmutableContainer<List<Entity>>
         // If this is a default targeting, just return the owner (this might not be desired)
         if(targetingConditions.Count == 0 && targetingSorting == null)
         {
-            if (owner.GetStat<Stat_Untargetable>().Contains((owner, this), out _)) return _value;
+            if (owner.Stat<Stat_Untargetable>().Contains((owner, this), out _)) return _value;
             Ignore(owner, owner);
             targets.Add(owner);
             return _value;
@@ -45,7 +45,7 @@ public class Targeting : ImmutableContainer<List<Entity>>
         bool valid;
         foreach (Entity target in Entity.FindObjectsByType<Entity>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)) // TODO: Don't use find objects by type
         {
-            if (target.GetStat<Stat_Untargetable>().Contains((owner, this), out _)) continue;
+            if (target.Stat<Stat_Untargetable>().Contains((owner, this), out _)) continue;
 
             valid = true;
             foreach (TargetingCondition condition in targetingConditions)
@@ -70,7 +70,7 @@ public class Targeting : ImmutableContainer<List<Entity>>
 
         if (numberOfTargets >= 0)
         {
-            int actualNumberOfTargets = numberOfTargets + (int)owner.GetStat<Stat_AdditionalTargets>().Value;
+            int actualNumberOfTargets = numberOfTargets + (int)owner.Stat<Stat_AdditionalTargets>().Value;
             if (targets.Count > actualNumberOfTargets)
                 targets.RemoveRange(actualNumberOfTargets, targets.Count - actualNumberOfTargets);
         }
@@ -81,7 +81,7 @@ public class Targeting : ImmutableContainer<List<Entity>>
     {
         if (ignoreFrames > 0)
         {
-            target.GetStat<Stat_Untargetable>().Add(
+            target.Stat<Stat_Untargetable>().Add(
                 new Modifier<(object, object)>(
                     value: (boundObject, this),
                     tickDuration: ignoreFrames));
@@ -180,7 +180,7 @@ public class TargetingCondition_EntityRelation : TargetingCondition
         if (owner == null) return false;
 
         TargetFilter targetType;
-        if (target.GetStat<Stat_Faction>().Value != owner.GetStat<Stat_Faction>().Value)
+        if (target.Stat<Stat_Faction>().Value != owner.Stat<Stat_Faction>().Value)
         {
             targetType = TargetFilter.Enemies;
         }
@@ -188,11 +188,11 @@ public class TargetingCondition_EntityRelation : TargetingCondition
         {
             targetType = TargetFilter.Self;
         }
-        else if (target == (object)owner.GetStat<Stat_Parent>().Value)
+        else if (target == (object)owner.Stat<Stat_Parent>().Value)
         {
             targetType = TargetFilter.Parent;
         }
-        else if(owner == (object)target.GetStat<Stat_Parent>().Value)
+        else if(owner == (object)target.Stat<Stat_Parent>().Value)
         {
             targetType = TargetFilter.Child;
         }
@@ -208,7 +208,7 @@ public class TargetingCondition_NotIntangible : TargetingCondition
 {
     public override bool IsValid(object boundObject, Entity target)
     {
-        return target.GetStat<Stat_Intangable>().Value;
+        return target.Stat<Stat_Intangable>().Value;
     }
 }
 
@@ -234,11 +234,11 @@ public class TargetingCondition_Radial : TargetingCondition
         if (owner == null) return false;
 
         // TODO: add proxy targeting center, freeform center, and encapulated in shape
-        Vector3 dirToEntity = target.transform.position - owner.transform.position + Quaternion.FromToRotation(Vector3.up, owner.GetStat<Mechanic_Movement>().facingDir) * offset;
-        if (dirToEntity.magnitude > radius * boundObject.GetStat<Stat_AoESize>().Value) return false;
+        Vector3 dirToEntity = target.transform.position - owner.transform.position + Quaternion.FromToRotation(Vector3.up, owner.Stat<Mechanic_Movement>().facingDir) * offset;
+        if (dirToEntity.magnitude > radius * boundObject.Stat<Stat_Targeting_Size>().Value) return false;
         if (angle >= 180) return true;
 
-        Vector3 dirToTarget = boundObject.GetStat<Mechanic_Movement>().facingDir;
+        Vector3 dirToTarget = boundObject.Stat<Mechanic_Movement>().facingDir;
         float fromTo = Mathf.Rad2Deg * Mathf.Acos(Vector3.Dot(dirToEntity, dirToTarget) / (dirToEntity.magnitude * dirToTarget.magnitude));
         if (float.IsNaN(fromTo)) fromTo = 0;
         if (fromTo > angle) return false;
@@ -270,12 +270,12 @@ public class TargetingCondition_Line : TargetingCondition
         if (length == 0 || width == 0) return false;
 
         // TODO: add proxy targeting center, freeform center, and encapulated in shape
-        Vector3 dirToEntity = target.transform.position - owner.transform.position + Quaternion.FromToRotation(Vector3.up, owner.GetStat<Mechanic_Movement>().facingDir) * offset;
-        dirToTarget = /*firstTarget && faceFirstTarget ? dirToEntity : */Stats.GetStat<Mechanic_Movement>(owner).facingDir;
+        Vector3 dirToEntity = target.transform.position - owner.transform.position + Quaternion.FromToRotation(Vector3.up, owner.Stat<Mechanic_Movement>().facingDir) * offset;
+        dirToTarget = /*firstTarget && faceFirstTarget ? dirToEntity : */Stats.Stat<Mechanic_Movement>(owner).facingDir;
         Vector3 projectedDir = Vector3.Project(dirToEntity, dirToTarget);
         if (Vector3.Dot(dirToEntity, dirToTarget) < 0) return false;
-        if (projectedDir.magnitude > length * Stats.GetStat<Stat_AoESize>(owner).Value) return false;
-        if ((dirToEntity - projectedDir).magnitude > width / 2 * Stats.GetStat<Stat_AoESize>(owner).Value) return false;
+        if (projectedDir.magnitude > length * Stats.Stat<Stat_Targeting_Size>(owner).Value) return false;
+        if ((dirToEntity - projectedDir).magnitude > width / 2 * Stats.Stat<Stat_Targeting_Size>(owner).Value) return false;
         return true;
     }
 }
@@ -292,8 +292,8 @@ public class TargetingSorting_StatSortedFloat : TargetingSorting_StatSorted<floa
     {
         float e1Stat = e1.GetStat(stat).Value;
         float e2Stat = e2.GetStat(stat).Value;
-        float e1Enmity = e1.GetStat<Stat_Enmity>().Value;
-        float e2Enmity = e2.GetStat<Stat_Enmity>().Value;
+        float e1Enmity = e1.Stat<Stat_Enmity>().Value;
+        float e2Enmity = e2.Stat<Stat_Enmity>().Value;
         switch (sortingMethod)
         {
             case TargetSorting.Highest:
@@ -325,8 +325,8 @@ public class TargetingSorting_StatSortedFloatPercent : TargetingSorting_StatSort
     {
         float e1Stat = e1.GetStat(stat).Value / e1.GetStat(maximum).Value;
         float e2Stat = e2.GetStat(stat).Value / e2.GetStat(maximum).Value;
-        float e1Enmity = e1.GetStat<Stat_Enmity>().Value;
-        float e2Enmity = e2.GetStat<Stat_Enmity>().Value;
+        float e1Enmity = e1.Stat<Stat_Enmity>().Value;
+        float e2Enmity = e2.Stat<Stat_Enmity>().Value;
         switch (sortingMethod)
         {
             case TargetSorting.Highest:
@@ -355,8 +355,8 @@ public class TargetingSorting_StatSortedInt : TargetingSorting_StatSorted<int>
     {
         int e1Stat = e1.GetStat(stat).Value;
         int e2Stat = e2.GetStat(stat).Value;
-        float e1Enmity = e1.GetStat<Stat_Enmity>().Value;
-        float e2Enmity = e2.GetStat<Stat_Enmity>().Value;
+        float e1Enmity = e1.Stat<Stat_Enmity>().Value;
+        float e2Enmity = e2.Stat<Stat_Enmity>().Value;
         switch (sortingMethod)
         {
             case TargetSorting.Highest:
@@ -388,8 +388,8 @@ public class TargetingSorting_StatSortedIntPercent : TargetingSorting_StatSorted
     {
         int e1Stat = e1.GetStat(stat).Value / e1.GetStat(maximum).Value;
         int e2Stat = e2.GetStat(stat).Value / e2.GetStat(maximum).Value;
-        float e1Enmity = e1.GetStat<Stat_Enmity>().Value;
-        float e2Enmity = e2.GetStat<Stat_Enmity>().Value;
+        float e1Enmity = e1.Stat<Stat_Enmity>().Value;
+        float e2Enmity = e2.Stat<Stat_Enmity>().Value;
         switch (sortingMethod)
         {
             case TargetSorting.Highest:
@@ -433,8 +433,8 @@ public class TargetingSorting_Distance : TargetingSorting
 
         float e1dist = Vector3.Distance(transform.position, e1.transform.position);
         float e2dist = Vector3.Distance(transform.position, e2.transform.position);
-        float e1Enmity = e1.GetStat<Stat_Enmity>().Value;
-        float e2Enmity = e2.GetStat<Stat_Enmity>().Value;
+        float e1Enmity = e1.Stat<Stat_Enmity>().Value;
+        float e2Enmity = e2.Stat<Stat_Enmity>().Value;
         switch (sortingMethod)
         {
             case TargetSorting.Highest:

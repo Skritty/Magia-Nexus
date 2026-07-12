@@ -58,7 +58,7 @@ public class Skill : ViewableGameAsset
 
     public virtual void OnStart(Entity owner)
     {
-        owner.GetStat<Mechanic_AnimationStates>().AnimationState = initialAnimationState;
+        owner.Stat<Mechanic_AnimationStates>().AnimationState = initialAnimationState;
         Trigger_OnEntityStartSkill.Invoke((owner, this), this, owner);
         // TODO: return to this animation state after stunned
     }
@@ -71,7 +71,7 @@ public class Skill : ViewableGameAsset
                 && (tick <= (int)(tickDuration * effectTiming.timingRange.y))) 
                 || (!effectTiming.onTick && (tick == (int)(tickDuration * effectTiming.timing))))
             {
-                owner.GetStat<Mechanic_AnimationStates>().AnimationState = activateAnimationState;
+                owner.Stat<Mechanic_AnimationStates>().AnimationState = activateAnimationState;
                 DoEffects(owner, effectTiming);
             }
         }

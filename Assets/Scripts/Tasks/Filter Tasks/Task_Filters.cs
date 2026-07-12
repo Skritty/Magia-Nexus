@@ -12,7 +12,7 @@ public class Task_Filter_IsPlayerCharacter : ITask<Entity>
 {
     public bool DoTask(Entity entity)
     {
-        return Stats.GetStat<Stat_PlayerCharacter>(entity).Value == entity;
+        return Stats.Stat<Stat_PlayerCharacter>(entity).Value == entity;
     }
 }
 
@@ -21,7 +21,7 @@ public class Task_Filter_IsProxy : ITaskOwned<Entity, Entity>
 {
     public bool DoTask(Entity owner, Entity entity)
     {
-        return Stats.GetStat<Stat_PlayerCharacter>(entity).Value != entity;
+        return Stats.Stat<Stat_PlayerCharacter>(entity).Value != entity;
     }
 
     public bool DoTask(Entity data) => false;
@@ -35,14 +35,14 @@ public class Task_Filter_HasItems : ITask<Entity>
     public int multiples = 1;
     public bool DoTask(Entity entity)
     {
-        if (entity.GetStat<Mechanic_Character>() == null) return false;
+        if (entity.Stat<Mechanic_Character>() == null) return false;
 
         List<Item> itemsLeft = new List<Item>();
         for (int i = 0; i < multiples; i++)
         {
             itemsLeft.AddRange(items);
         }
-        foreach (Item item in Stats.GetStat<Stat_Viewer>(entity).Value.items)
+        foreach (Item item in Stats.Stat<Stat_Viewer>(entity).Value.items)
         {
             itemsLeft.Remove(item);
         }
@@ -337,7 +337,7 @@ public class Task_Filter_IsMainTarget : ITaskOwned<Entity, Entity>, ITaskOwned<E
 {
     public bool DoTask(Entity owner, Entity data)
     {
-        return owner.GetStat<Stat_Targets>().Value == data;
+        return owner.Stat<Stat_Targets>().Value == data;
     }
 
     public bool DoTask(Entity data)
@@ -347,7 +347,7 @@ public class Task_Filter_IsMainTarget : ITaskOwned<Entity, Entity>, ITaskOwned<E
 
     public bool DoTask(Entity owner, (Entity entity, Skill skill) data)
     {
-        return owner.GetStat<Stat_Targets>().Value == data.entity;
+        return owner.Stat<Stat_Targets>().Value == data.entity;
     }
 
     public bool DoTask((Entity entity, Skill skill) data)
@@ -362,7 +362,7 @@ public class Task_Filter_IsMainTargetInRage<T> : ITaskOwned<Entity, T>
     public Vector2 range;
     public bool DoTask(Entity owner, T data)
     {
-        Entity target = owner.GetStat<Stat_Targets>().Value;
+        Entity target = owner.Stat<Stat_Targets>().Value;
         if (target == null) return false;
         float dist = Vector3.Distance(target.transform.position, owner.transform.position);
         if (dist >= range.x && dist <= range.y) return true;
@@ -450,7 +450,7 @@ public class Task_Filter_MainTargetInRange<T> : ITaskOwned<Entity, T>
 
     public bool DoTask(Entity owner, T data)
     {
-        Entity mainTarget = owner.GetStat<Stat_Targets>().Value;
+        Entity mainTarget = owner.Stat<Stat_Targets>().Value;
         if (mainTarget == null) return false;
         float dist = Vector3.Distance(mainTarget.transform.position, owner.transform.position);
         return (dist >= distanceRange.x && dist <= distanceRange.y) ^ invert;
@@ -469,7 +469,7 @@ public class Task_Filter_HasTargets<T> : ITaskOwned<Entity, T>
 
     public bool DoTask(Entity owner, T data)
     {
-        bool targets = owner.GetStat<Stat_Targets>().Value != null;
+        bool targets = owner.Stat<Stat_Targets>().Value != null;
         return targets ^ invert;
     }
 
@@ -487,7 +487,7 @@ public class Task_Filter_TargetsHaveNoTargets<T> : ITaskOwned<Entity, T>
     {
         foreach(Entity target in targeting.FindTargets(owner))
         {
-            if (target.GetStat<Stat_Targets>().Value != null) return false;
+            if (target.Stat<Stat_Targets>().Value != null) return false;
         }
         return true;
     }
@@ -503,7 +503,7 @@ public class Task_Filter_FocusRange<T> : ITaskOwned<Entity, T>
     public Vector2 percentageRange;
     public bool DoTask(Entity owner, T data)
     {
-        float focusPercent = owner.GetStat<Stat_CurrentFocus>().Value / owner.GetStat<Stat_MaximumFocus>().Value;
+        float focusPercent = owner.Stat<Stat_CurrentFocus>().Value / owner.Stat<Stat_MaximumFocus>().Value;
         return focusPercent >= percentageRange.x && focusPercent <= percentageRange.y;
     }
 

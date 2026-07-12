@@ -23,22 +23,22 @@ public class DamageInstance : Hit
                 break;
             }
         }
-        if (isAttack && Stats.GetStat<Stat_Enchantments>(Owner).Count > 0)
+        if (isAttack && Stats.Stat<Stat_Enchantments>(Owner).Count > 0)
         {
-            runes.AddRange(Stats.GetStat<Stat_Enchantments>(Owner).Dequeue());
+            runes.AddRange(Stats.Stat<Stat_Enchantments>(Owner).Dequeue());
         }
 
         // Check rune crystals on the target
-        foreach (Rune rune in Stats.GetStat<Stat_RuneCrystals>(Target))
+        foreach (Rune rune in Stats.Stat<Stat_RuneCrystals>(Target))
         {
             runes.Add(rune);
         }
-        Stats.GetStat<Stat_RuneCrystals>(Target).Clear();
+        Stats.Stat<Stat_RuneCrystals>(Target).Clear();
 
         if (runes.Count == 0) return;
 
         // Generate the magic effect
-        int spellPhase = (int)Stats.GetStat<Stat_SpellPhase>(Stats.GetStat<Stat_PlayerCharacter>(Owner).Value).Value % runes.Count;
+        int spellPhase = (int)Stats.Stat<Stat_SpellPhase>(Stats.Stat<Stat_PlayerCharacter>(Owner).Value).Value % runes.Count;
         runes[spellPhase].MagicEffect(this, spellPhase);
         for (int i = 1; i < runes.Count; i++)
         {

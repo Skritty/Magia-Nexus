@@ -17,18 +17,18 @@ public class Effect_Summon : Effect_CreateEntity
 
     protected override IEnumerator SpawnEntity(Entity Owner, Entity Target, float multiplier, bool triggered)
     {
-        int summonCount = numberOfSummons + (ignoreAdditionalSummons ? 0 : (int)Stats.GetStat<Stat_SummonCount>(Owner).Value);
-        int maxSummons = overcapSummons + (int)Stats.GetStat<Stat_MaxSummons>(Owner).Value;
+        int summonCount = numberOfSummons + (ignoreAdditionalSummons ? 0 : (int)Stats.Stat<Stat_SummonCount>(Owner).Value);
+        int maxSummons = overcapSummons + (int)Stats.Stat<Stat_MaxSummons>(Owner).Value;
         for (int i = 0; i < summonCount; i++)
         {
-            if (Stats.GetStat<Stat_Summons>(Owner).Count >= maxSummons) break;
+            if (Stats.Stat<Stat_Summons>(Owner).Count >= maxSummons) break;
             Entity spawnedEntity = Create(Owner, Target, multiplier, triggered, i);
-            spawnedEntity.GetStat<Stat_MaxLife>().Add(new NumericalSolver(lifeMultiplier, CalculationStep.Multiplicative));
+            spawnedEntity.Stat<Stat_MaxLife>().Add(new NumericalSolver(lifeMultiplier, CalculationStep.Multiplicative));
             // TODO: summon position
-            Stats.GetStat<Stat_Summons>(Owner).Add(spawnedEntity);
-            Trigger_Expire.Subscribe(x => Stats.GetStat<Stat_Summons>(Owner).Remove(spawnedEntity), spawnedEntity);
+            Stats.Stat<Stat_Summons>(Owner).Add(spawnedEntity);
+            Trigger_Expire.Subscribe(x => Stats.Stat<Stat_Summons>(Owner).Remove(spawnedEntity), spawnedEntity);
             Trigger_SummonCreated.Invoke(spawnedEntity, spawnedEntity, entity, this);
-            spawnedEntity.GetStat<Mechanic_Skills>().Tick();
+            spawnedEntity.Stat<Mechanic_Skills>().Tick();
         }
         yield return null;
     }

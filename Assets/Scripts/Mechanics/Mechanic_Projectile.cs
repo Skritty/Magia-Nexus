@@ -39,23 +39,23 @@ public class Mechanic_Projectile : Mechanic
             if (!task.DoTask(Owner, target, null, false)) break;
         }
 
-        if (splitProjectile != null && Stats.GetStat<Stat_SplitsRemaining>(Owner).Value > 0)
+        if (splitProjectile != null && Stats.Stat<Stat_SplitsRemaining>(Owner).Value > 0)
         {
-            Stats.GetStat<Stat_SplitsRemaining>(Owner).Add(-1);
+            Stats.Stat<Stat_SplitsRemaining>(Owner).Add(-1);
 
             Effect_Projectile split = (Effect_Projectile)splitProjectile.Clone();
             
             split.targetSelector.targetingConditions.Add(new TargetingCondition_Exclude(target));
-            split.numberOfProjectiles += (int)Stats.GetStat<Stat_AdditionalSplits>(Stats.GetStat<Stat_PlayerCharacter>(Owner).Value).Value;
+            split.numberOfProjectiles += (int)Stats.Stat<Stat_AdditionalSplits>(Stats.Stat<Stat_PlayerCharacter>(Owner).Value).Value;
             split.DoTask(Owner);
 
             Trigger_Expire.Invoke(Owner, Owner);
             return;
         }
 
-        if (Stats.GetStat<Stat_PiercesRemaining>(Owner).Value > 0)
+        if (Stats.Stat<Stat_PiercesRemaining>(Owner).Value > 0)
         {
-            Stats.GetStat<Stat_PiercesRemaining>(Owner).Add(-1);
+            Stats.Stat<Stat_PiercesRemaining>(Owner).Add(-1);
             Trigger_ProjectilePierce.Invoke(Owner, Owner);
             return;
         }

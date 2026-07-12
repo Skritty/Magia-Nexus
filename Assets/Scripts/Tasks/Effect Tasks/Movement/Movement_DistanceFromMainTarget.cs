@@ -12,7 +12,7 @@ public class Movement_DistanceFromMainTarget : MovementTargetPositionSelector
 
     protected override Vector3 GetMovementTargetPosition(Entity owner, Entity target, float multiplier)
     {
-        Entity mainTarget = owner.GetStat<Stat_Targets>().Value;
+        Entity mainTarget = owner.Stat<Stat_Targets>().Value;
 
         if (mainTarget == null)
         {

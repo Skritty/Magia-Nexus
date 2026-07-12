@@ -26,16 +26,12 @@ public class NumericalSolver : Solver<float>, ICalculationComponent
     public CalculationStep Step { get; protected set; }
 
     public NumericalSolver() { }
+    public NumericalSolver(CalculationStep method) => Step = method;
+    public NumericalSolver(float value, CalculationStep method) : base(value) => Step = method;
 
-    public NumericalSolver(CalculationStep method)
+    public void Add(float value, CalculationStep method)
     {
-        Step = method;
-    }
-
-    public NumericalSolver(float value, CalculationStep method)
-    {
-        Modifiers.Add(new ValueContainer<float>(value));
-        Step = method;
+        Add(new NumericalSolver(value, method));
     }
 
     public override float Solve()

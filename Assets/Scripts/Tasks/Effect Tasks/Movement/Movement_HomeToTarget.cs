@@ -27,7 +27,7 @@ public class Movement_HomeToTarget : MovementTargetPositionSelector
         target.GetStat<Mechanic_Movement>().facingDir = dirToTarget;
         target.GetStat<Stat_MovementSpeed>().AddModifier(new Modifier_Numerical(multiplier, step: CalculationStep.Multiplicative, tickDuration: 1));
         target.transform.localRotation = Quaternion.FromToRotation(Vector3.up, dirToTarget);*/
-        Entity mainTarget = owner.GetStat<Stat_Targets>().Value;
+        Entity mainTarget = owner.Stat<Stat_Targets>().Value;
         return mainTarget != null ? mainTarget.transform.position : target.transform.position;
     }
 }

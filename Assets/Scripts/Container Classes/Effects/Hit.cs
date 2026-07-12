@@ -2,6 +2,9 @@ using System;
 using System.Collections.Generic;
 using Sirenix.OdinInspector;
 
+public class Stat_Hit_PreOnHitEffects : ListStat<ITask> { }
+public class Stat_Hit_PostOnHitEffects : ListStat<ITask> { }
+
 [Serializable]
 public class Hit : Effect
 {
@@ -18,7 +21,7 @@ public class Hit : Effect
 
     public void PreHitTriggers()
     {
-        Entity triggerOwner = triggerPlayerCharacter ? Stats.GetStat<Stat_PlayerCharacter>(Owner).Value : Owner;
+        Entity triggerOwner = triggerPlayerCharacter ? Stats.Stat<Stat_PlayerCharacter>(Owner).Value : Owner;
         System.Action cleanup = preHit.SubscribeToTasks(triggerOwner, 0, 0, false, preOnHitEffects);
         Trigger_PreHit.Invoke(this, this, triggerOwner, Target);
         cleanup.Invoke();
@@ -26,7 +29,7 @@ public class Hit : Effect
 
     public void PostHitTriggers()
     {
-        Entity triggerOwner = triggerPlayerCharacter ? Stats.GetStat<Stat_PlayerCharacter>(Owner).Value : Owner;
+        Entity triggerOwner = triggerPlayerCharacter ? Stats.Stat<Stat_PlayerCharacter>(Owner).Value : Owner;
         System.Action cleanup = postHit.SubscribeToTasks(triggerOwner, 0, 0, false, postOnHitEffects);
         Trigger_PostHit.Invoke(this, this, triggerOwner, Target);
         cleanup.Invoke();

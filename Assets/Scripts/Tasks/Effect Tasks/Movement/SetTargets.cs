@@ -9,20 +9,20 @@ public class SetTargets : EffectTask
     public Targeting targeting;
     public override void DoEffect(Entity owner, Entity target, float multiplier, bool triggered)
     {
-        foreach(Action action in $"SetTargets{owner}{target}".GetStat<CleanupHelper>())
+        foreach(Action action in $"SetTargets{owner}{target}".Stat<CleanupHelper>())
         {
             action?.Invoke();
         }
-        $"SetTargets{owner}{target}".GetStat<CleanupHelper>().Clear();
+        $"SetTargets{owner}{target}".Stat<CleanupHelper>().Clear();
         byte priority = 0;
         foreach(Entity t in targeting.FindTargets(target))
         {
-            Action cleanup = target.GetStat<Stat_Targets>().Add(t, priority);
+            Action cleanup = target.Stat<Stat_Targets>().Add(t, priority);
             Trigger_Die.Subscribe(x =>
             {
                 if (x.Target == t) cleanup?.Invoke();
             }, t);
-            $"SetTargets{owner}{target}".GetStat<CleanupHelper>().Add(cleanup);
+            $"SetTargets{owner}{target}".Stat<CleanupHelper>().Add(cleanup);
         }
     }
 }

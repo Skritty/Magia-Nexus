@@ -28,7 +28,7 @@ public class Mechanic_Magic : Mechanic
 
     public override void Tick()
     {
-        if (Owner.GetStat<Stat_Runes>().Count == 0)
+        if (Owner.Stat<Stat_Runes>().Count == 0)
         {
             vfx.visualEffect.enabled = false;
         }
@@ -40,8 +40,8 @@ public class Mechanic_Magic : Mechanic
         {
             vfx.visualEffect.enabled = true;
         }
-        Stats.GetStat<Stat_Runes>(Owner).Add(rune);
-        List<Rune> runes = Stats.GetStat<Stat_Runes>(Owner).ToList;
+        Stats.Stat<Stat_Runes>(Owner).Add(rune);
+        List<Rune> runes = Stats.Stat<Stat_Runes>(Owner).ToList;
         Trigger_RuneGained.Invoke(rune, Owner, rune);
         vfx.visualEffect.SetInt("RuneCount", runes.Count);
         runeInfo?.Dispose();

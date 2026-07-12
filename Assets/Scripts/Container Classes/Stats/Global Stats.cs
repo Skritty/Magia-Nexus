@@ -103,7 +103,7 @@ public class Stat<T, Self> : IBoundInstance<object, Self>, IDataContainer<T>, IM
 }*/
 public class Stat_Triggers : ListStat<Trigger>, IStat<List<Trigger>> { }
 public class Stat_PreventExpire : EnumPrioritySolver<Alignment>, IStat<Alignment> { }
-public class Stat_AoESize : NumericalSolver, IStat<float> { }
+public class Stat_Targeting_Size : NumericalSolver, IStat<float> { public Stat_Targeting_Size(float value, CalculationStep step) : base(value, step) { } }
 public class Stat_AdditionalTargets : NumericalSolver, IStat<float> { }
 public class Stat_Removeable : NumericalSolver, IStat<float> { }
 public class Stat_Knockback : NumericalSolver, IStat<float> { }

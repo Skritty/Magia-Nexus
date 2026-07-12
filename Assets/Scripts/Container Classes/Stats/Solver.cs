@@ -30,7 +30,8 @@ public abstract class Solver<T> : IValueContainer<T>, IModifiable<T>, ISolver<T>
 
     [field: SerializeReference, PropertyOrder(1), FoldoutGroup("@GetType()"), ReadOnly]
     public List<IValueContainer<T>> Modifiers { get; set; } = new();
-
+    public Solver() { }
+    public Solver(T value) => Value = value;
     public bool IsDefaultValue() => Value.Equals(default);
     public bool TryGet<Type>(out Type data)
     {
@@ -38,7 +39,17 @@ public abstract class Solver<T> : IValueContainer<T>, IModifiable<T>, ISolver<T>
         return data != null;
     }
 
-    public System.Action Add(T value)
+    public static T GetValue(params object[] modifierSources)
+    {
+        return default;
+    }
+
+    public static T GetValue(params IValueContainer<T>[] modifiers)
+    {
+        return default;
+    }
+
+    public Action Add(T value)
     {
         ValueContainer<T> modifier = new ValueContainer<T>(value);
         Add(modifier);

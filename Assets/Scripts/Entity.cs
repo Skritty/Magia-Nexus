@@ -27,7 +27,7 @@ public class Entity : MonoBehaviour
         foreach (IValueContainer<Trigger> trigger in defaultTriggers)
         {
             trigger.Value.SubscribeToTasks(this, this);
-            this.GetStat<Stat_Triggers>().Add(trigger);
+            this.Stat<Stat_Triggers>().Add(trigger);
         }
     }
 

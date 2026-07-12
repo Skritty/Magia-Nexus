@@ -37,6 +37,16 @@ public class ListStat<T> : CollectionContainer<T>
         return cleanup;
     }
 
+    public System.Action AddRange(IEnumerable<IValueContainer<T>> modifiers)
+    {
+        System.Action cleanup = null;
+        foreach (T modifier in modifiers)
+        {
+            cleanup += Add(modifier);
+        }
+        return cleanup;
+    }
+
     public bool Contains(T value)
     {
         foreach (IValueContainer<T> modifier in Modifiers)

@@ -21,7 +21,7 @@ public class Mechanic_Movement : Mechanic
 
     public override void Tick()
     {
-        if (Owner.GetStat<Stat_Stunned>().Value) return;
+        if (Owner.Stat<Stat_Stunned>().Value) return;
         Move();
     }
 
@@ -34,10 +34,10 @@ public class Mechanic_Movement : Mechanic
                 agent.isStopped = true;
             }
         }
-        Owner.GetStat<Stat_MovementSelector>().Value?.DoTask(Owner);
+        Owner.Stat<Stat_MovementSelector>().Value?.DoTask(Owner);
         Trigger_MovementDirectionCalc.Invoke(Owner, Owner);
 
-        if (Owner.GetStat<Stat_MovementSpeed>().Value == 0) return;
+        if (Owner.Stat<Stat_MovementSpeed>().Value == 0) return;
 
         if (useNavmesh)
         {
@@ -50,7 +50,7 @@ public class Mechanic_Movement : Mechanic
                 facingDir = (path.corners[1] - Owner.transform.position).normalized;
             }*/
 
-            agent.speed = Owner.GetStat<Stat_MovementSpeed>().Value;
+            agent.speed = Owner.Stat<Stat_MovementSpeed>().Value;
             agent.SetPath(path);
             agent.isStopped = false;
         }
@@ -58,7 +58,7 @@ public class Mechanic_Movement : Mechanic
         {
             if (rotate) Owner.transform.localRotation = Quaternion.FromToRotation(Vector3.up, facingDir);
             facingDir = (movementTargetPosition - Owner.transform.position).normalized;
-            Owner.transform.position += facingDir * Owner.GetStat<Stat_MovementSpeed>().Value * Time.fixedDeltaTime;
+            Owner.transform.position += facingDir * Owner.Stat<Stat_MovementSpeed>().Value * Time.fixedDeltaTime;
         }
     }
 }

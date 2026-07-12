@@ -30,7 +30,7 @@ public class Modifier_Damage : Modifier_Numerical, IHasDamageTypes, ICalculation
         RefreshDuration = refreshDuration;
     }
 
-    public Modifier_Damage(DamageType appliesTo, DamageType damageType, float baseValue)
+    public Modifier_Damage(float baseValue, DamageType appliesTo, DamageType damageType)
     {
         this.AppliesTo = appliesTo;
         this.DamageType = damageType;

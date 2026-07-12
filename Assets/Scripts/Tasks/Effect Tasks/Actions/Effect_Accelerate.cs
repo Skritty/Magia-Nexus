@@ -5,7 +5,7 @@ public class Effect_Accelerate : EffectTask
     {
         for(int i = 0; i < ticks * multiplier; i++)
         {
-            Target.GetStat<Mechanic_Skills>().Tick();
+            Target.Stat<Mechanic_Skills>().Tick();
         }
     }
 }

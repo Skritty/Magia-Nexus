@@ -23,8 +23,8 @@ public class Task_Switch<T> : ITaskOwned<Entity, T>
 
     private bool IsFalse(Entity owner, T data)
     {
-        if (!Stats.GetStat<Stat_Switches>(owner)[this]) return false;
-        Stats.GetStat<Stat_Switches>(owner)[this] = false;
+        if (!Stats.Stat<Stat_Switches>(owner)[this]) return false;
+        Stats.Stat<Stat_Switches>(owner)[this] = false;
 
         foreach (ITask<T> task2 in falseTasks)
         {
@@ -35,8 +35,8 @@ public class Task_Switch<T> : ITaskOwned<Entity, T>
 
     private bool IsTrue(Entity owner, T data)
     {
-        if (Stats.GetStat<Stat_Switches>(owner)[this]) return false;
-        Stats.GetStat<Stat_Switches>(owner)[this] = true;
+        if (Stats.Stat<Stat_Switches>(owner)[this]) return false;
+        Stats.Stat<Stat_Switches>(owner)[this] = true;
 
         foreach (ITask<T> task2 in trueTasks)
         {
