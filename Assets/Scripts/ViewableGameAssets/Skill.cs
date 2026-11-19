@@ -12,14 +12,9 @@ public class Skill : ViewableGameAsset
     public int tickDuration;
     public DamageType tags;
     public AnimationCurve movementSpeedOverDuration;
-    public float focusCost;
-    public AnimationCurve focusExpenditureWeightOverTime;
+    public float skillPointCost;
     [ReadOnly]
     public float totalWeight;
-    public float FocusCost(int tick)
-    {
-        return focusExpenditureWeightOverTime.Evaluate(tick * 1f / tickDuration) / totalWeight * focusCost;
-    }
 
     public List<CancelRange> cancelRanges = new();
     public bool Cancelable(int tick, Skill other)
@@ -93,16 +88,6 @@ public class Skill : ViewableGameAsset
                 continue;
             }
             effect.DoTask(owner);
-        }
-    }
-
-    private void OnValidate()
-    {
-        tickDuration = Mathf.Clamp(tickDuration, 0, 500);
-        totalWeight = 0;
-        for(int i = 0; i < tickDuration; i++)
-        {
-            totalWeight += focusExpenditureWeightOverTime.Evaluate(i * 1f / tickDuration);
         }
     }
 }

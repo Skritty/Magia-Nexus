@@ -26,6 +26,8 @@ public abstract class Mechanic
         owner.RemoveStat(this);
     }
     public virtual void Initialize() { }
+    public virtual void OnTurnStart() { }
+    public virtual void OnTurnEnd() { }
     public virtual void Tick() { }
     public virtual void OnDestroy() { }
 }

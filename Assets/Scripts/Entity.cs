@@ -7,6 +7,7 @@ public class Entity : MonoBehaviour
 {
     public System.Action cleanup;
 
+    public bool AITurn;
     [SerializeReference]
     private List<IStat> stats = new();
     [SerializeReference]
@@ -39,12 +40,12 @@ public class Entity : MonoBehaviour
         }
     }
 
-    private void FixedUpdate()
+    public void OnTurnBegin()
     {
-        TickMechanics();
+
     }
 
-    private void TickMechanics()
+    public void TickMechanics()
     {
         foreach (Mechanic stat in mechanics)
         {

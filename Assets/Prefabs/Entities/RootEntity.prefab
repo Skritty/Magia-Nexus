@@ -366,16 +366,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 173ff5b1760c676449cf1535e4197e0c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  AITurn: 0
   stats:
   - rid: 8649661390949712300
   - rid: 8649661276207710352
   - rid: 8649661276207710302
-  - rid: 8649661276207710348
-  - rid: 8649661390949712000
   - rid: 8649661390949711940
   - rid: 8649661390949711942
   - rid: 8649661390949712299
-  - rid: 8649661390949711946
+  - rid: 4566530604676678234
   defaultTriggers:
   - rid: 8649661390949712181
   mechanics:
@@ -386,6 +385,16 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: 4566530604676678234
+      type: {class: Stat_InitiativeSpeed, ns: , asm: Assembly-CSharp}
+      data:
+        <Modifiers>k__BackingField:
+        - rid: 4566530604676678235
+        <Step>k__BackingField: 0
+    - rid: 4566530604676678235
+      type: {class: 'ValueContainer`1[[System.Single, mscorlib]]', ns: , asm: Assembly-CSharp}
+      data:
+        <Value>k__BackingField: 1
     - rid: 8649661276207710302
       type: {class: Stat_MaxLife, ns: , asm: Assembly-CSharp}
       data:
@@ -405,16 +414,6 @@ MonoBehaviour:
         <Modifiers>k__BackingField: []
         <Step>k__BackingField: 1
     - rid: 8649661276207710347
-      type: {class: 'ValueContainer`1[[System.Single, mscorlib]]', ns: , asm: Assembly-CSharp}
-      data:
-        <Value>k__BackingField: 100
-    - rid: 8649661276207710348
-      type: {class: Stat_MaximumFocus, ns: , asm: Assembly-CSharp}
-      data:
-        <Modifiers>k__BackingField:
-        - rid: 8649661276207710351
-        <Step>k__BackingField: 0
-    - rid: 8649661276207710351
       type: {class: 'ValueContainer`1[[System.Single, mscorlib]]', ns: , asm: Assembly-CSharp}
       data:
         <Value>k__BackingField: 100
@@ -461,8 +460,6 @@ MonoBehaviour:
         Owner: {fileID: 214511987484225945}
         baseStat: 0
         mergeBehavior: 0
-        conditionBindings:
-          serializedPairs: []
     - rid: 8649661390949711940
       type: {class: Stat_AoESize, ns: , asm: Assembly-CSharp}
       data:
@@ -483,21 +480,6 @@ MonoBehaviour:
       type: {class: 'ValueContainer`1[[System.Single, mscorlib]]', ns: , asm: Assembly-CSharp}
       data:
         <Value>k__BackingField: 1
-    - rid: 8649661390949711946
-      type: {class: Stat_CurrentFocus, ns: , asm: Assembly-CSharp}
-      data:
-        <Modifiers>k__BackingField: []
-        <Step>k__BackingField: 0
-    - rid: 8649661390949712000
-      type: {class: Stat_FocusRecoveryRate, ns: , asm: Assembly-CSharp}
-      data:
-        <Modifiers>k__BackingField:
-        - rid: 8649661390949712006
-        <Step>k__BackingField: 0
-    - rid: 8649661390949712006
-      type: {class: 'ValueContainer`1[[System.Single, mscorlib]]', ns: , asm: Assembly-CSharp}
-      data:
-        <Value>k__BackingField: 10
     - rid: 8649661390949712181
       type: {class: 'ValueContainer`1[[Trigger, Assembly-CSharp]]', ns: , asm: Assembly-CSharp}
       data:

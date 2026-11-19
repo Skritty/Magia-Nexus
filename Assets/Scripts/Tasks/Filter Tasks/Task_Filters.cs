@@ -503,7 +503,7 @@ public class Task_Filter_FocusRange<T> : ITaskOwned<Entity, T>
     public Vector2 percentageRange;
     public bool DoTask(Entity owner, T data)
     {
-        float focusPercent = owner.GetStat<Stat_CurrentFocus>().Value / owner.GetStat<Stat_MaximumFocus>().Value;
+        float focusPercent = owner.GetStat<Stat_CurrentSkillPoints>().Value / owner.GetStat<Stat_MaximumSkillPoints>().Value;
         return focusPercent >= percentageRange.x && focusPercent <= percentageRange.y;
     }
 

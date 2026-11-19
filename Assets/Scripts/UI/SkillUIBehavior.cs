@@ -20,7 +20,7 @@ public class SkillUIBehavior : MonoBehaviour, IDropEvent
             else if (VGAUI.asset is SkillCondition) condition = (SkillCondition)VGAUI.asset;
         }
 
-        if (skill != null && condition != null)
+        /*if (skill != null && condition != null)
         {
             CharacterUIManager.Instance.BindSkill(skill, condition);
         }
@@ -31,6 +31,6 @@ public class SkillUIBehavior : MonoBehaviour, IDropEvent
         else if (condition != null && other.TryGetComponent(out VGAUI) && VGAUI.asset is SkillCondition)
         {
             CharacterUIManager.Instance.ReorderSkillConditions();
-        }
+        }*/
     }
 }

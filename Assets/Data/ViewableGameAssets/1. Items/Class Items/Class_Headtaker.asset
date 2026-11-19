@@ -16,7 +16,6 @@ MonoBehaviour:
   info: 
   image: {fileID: 0}
   hidden: 1
-  UIColor: {r: 0.57861626, g: 0.57861626, b: 0.57861626, a: 1}
   classification: 0
   cost: 0
   craftingRecipe: []
@@ -51,8 +50,6 @@ MonoBehaviour:
           <PerPlayer>k__BackingField: 0
           <TickDuration>k__BackingField: 0
           <RefreshDuration>k__BackingField: 0
-          <Tag>k__BackingField:
-            rid: -2
           <StatTag>k__BackingField:
             rid: 5747455773293936734
           <Value>k__BackingField:
@@ -95,8 +92,6 @@ MonoBehaviour:
           <PerPlayer>k__BackingField: 0
           <TickDuration>k__BackingField: 0
           <RefreshDuration>k__BackingField: 0
-          <Tag>k__BackingField:
-            rid: -2
           <StatTag>k__BackingField:
             rid: -2
           <Value>k__BackingField: 10
