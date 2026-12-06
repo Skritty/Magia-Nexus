@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using TwitchLib.Client.Models;
 using UnityEngine;
 public class StatsManager : MonoBehaviour
 {

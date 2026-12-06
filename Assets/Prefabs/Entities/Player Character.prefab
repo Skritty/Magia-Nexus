@@ -38,7 +38,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 214511987484225945, guid: caefb886944ee2e4199b0ccc314f3460, type: 3}
       propertyPath: 'stats.Array.data[9]'
-      value: 4566530604676678236
+      value: 4566530836401750097
       objectReference: {fileID: 0}
     - target: {fileID: 214511987484225945, guid: caefb886944ee2e4199b0ccc314f3460, type: 3}
       propertyPath: 'stats.Array.data[10]'
@@ -54,6 +54,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 214511987484225945, guid: caefb886944ee2e4199b0ccc314f3460, type: 3}
       propertyPath: 'managedReferences[4566530604676678237]'
+      value: 'Assembly-CSharp ValueContainer`1[[System.Single, mscorlib]]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 214511987484225945, guid: caefb886944ee2e4199b0ccc314f3460, type: 3}
+      propertyPath: 'managedReferences[4566530836401750097]'
+      value: Assembly-CSharp Stat_Concentration
+      objectReference: {fileID: 0}
+    - target: {fileID: 214511987484225945, guid: caefb886944ee2e4199b0ccc314f3460, type: 3}
+      propertyPath: 'managedReferences[4566530836401750098]'
       value: 'Assembly-CSharp ValueContainer`1[[System.Single, mscorlib]]'
       objectReference: {fileID: 0}
     - target: {fileID: 214511987484225945, guid: caefb886944ee2e4199b0ccc314f3460, type: 3}
@@ -113,7 +121,15 @@ PrefabInstance:
       value: Assembly-CSharp Stat_Triggers
       objectReference: {fileID: 0}
     - target: {fileID: 214511987484225945, guid: caefb886944ee2e4199b0ccc314f3460, type: 3}
+      propertyPath: managedReferences[4566530836401750098]._value
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 214511987484225945, guid: caefb886944ee2e4199b0ccc314f3460, type: 3}
       propertyPath: managedReferences[4566530604676678236].<Step>k__BackingField
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 214511987484225945, guid: caefb886944ee2e4199b0ccc314f3460, type: 3}
+      propertyPath: managedReferences[4566530836401750097].<Step>k__BackingField
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 214511987484225945, guid: caefb886944ee2e4199b0ccc314f3460, type: 3}
@@ -177,6 +193,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 214511987484225945, guid: caefb886944ee2e4199b0ccc314f3460, type: 3}
+      propertyPath: managedReferences[4566530836401750097].<Modifiers>k__BackingField.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 214511987484225945, guid: caefb886944ee2e4199b0ccc314f3460, type: 3}
       propertyPath: managedReferences[8649661432705319509].<Modifiers>k__BackingField.Array.size
       value: 0
       objectReference: {fileID: 0}
@@ -191,6 +211,10 @@ PrefabInstance:
     - target: {fileID: 214511987484225945, guid: caefb886944ee2e4199b0ccc314f3460, type: 3}
       propertyPath: 'managedReferences[4566530604676678236].<Modifiers>k__BackingField.Array.data[0]'
       value: 4566530604676678237
+      objectReference: {fileID: 0}
+    - target: {fileID: 214511987484225945, guid: caefb886944ee2e4199b0ccc314f3460, type: 3}
+      propertyPath: 'managedReferences[4566530836401750097].<Modifiers>k__BackingField.Array.data[0]'
+      value: 4566530836401750098
       objectReference: {fileID: 0}
     - target: {fileID: 214511987484225945, guid: caefb886944ee2e4199b0ccc314f3460, type: 3}
       propertyPath: 'managedReferences[8649661390949712000].<Modifiers>k__BackingField.Array.data[0]'

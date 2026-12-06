@@ -1,90 +1,222 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using Sirenix.OdinInspector;
 using Skritty.Tools.Utilities;
-using UnityEngine;
-
-public class Stat_InitiativeSpeed : NumericalSolver, IStat<float> { }
 
 public class TimeManager : Singleton<TimeManager>
 {
     [Serializable]
-    public class Timeline
+    public class Timeline : IEnumerable<TimelineStep>
     {
-        [field: SerializeField]
-        public float Time {  get; set; }
-        public List<Entity> participatingEntities = new();
-        public List<InitiativeSpot> initiatives = new();
-        public int maxInitiativeCount;
-        public int currentTurnIndex;
+        [ShowInInspector, ReadOnly]
+        private int _currentIndex;
+        public int CurrentIndex
+        {
+            get => _currentIndex;
+            set
+            {
+                int dir = value - _currentIndex;
+                if (dir > 0)
+                {
+                    Step current = currentHead;
+                    while (current != null && current.index < value)
+                    {
+                        current = current.next;
+                    }
+                    if (current != null && current.index == value)
+                    {
+                        currentHead = current;
+                    }
+                }
+                else
+                {
+                    Step current = currentHead;
+                    while (current != null && current.index > value)
+                    {
+                        current = current.prev;
+                    }
+                    if (current != null && current.index == value)
+                    {
+                        currentHead = current;
+                    }
+                }
+                _currentIndex = value;
+
+                if(_currentIndex == currentHead.index)
+                {
+                    currentHead.step.DoEvents(dir);
+                }
+            }
+        }
+        public TimelineStep CurrentStep => currentHead.step;
+
+        [ShowInInspector, ReadOnly]
+        private Step currentHead;
+        [ShowInInspector, ReadOnly]
+        private Step startHead;
+        private Dictionary<int, TimelineStep> existingSteps = new();
+
+        public class Step
+        {
+            public int index;
+            public TimelineStep step;
+            [ShowInInspector]
+            public Step prev, next;
+
+            public Step(int index, TimelineStep step, Step prev, Step next)
+            {
+                this.index = index;
+                this.step = step;
+                this.prev = prev;
+                this.next = next;
+            }
+        }
+
+        public TimelineStep GetOrCreateStep(int index, bool isCurrent = false)
+        {
+            if(startHead == null)
+            {
+                startHead = currentHead = new(index, new(), null, null);
+                return startHead.step;
+            }
+
+            if (existingSteps.ContainsKey(index))
+            {
+                return existingSteps[index];
+            }
+            
+            Step current = startHead;
+            while (current != null)
+            {
+                Step newNode = null;
+                if (index < current.index)
+                {
+                    newNode = new(index, new(), current.prev, current);
+                    if (current.prev != null) current.prev.next = newNode;
+                    current.prev = newNode;
+                }
+                else if(current.next == null && index > current.index)
+                {
+                    newNode = new(index, new(), current.prev, null);
+                    current.next = newNode;
+                }
+                if(newNode != null)
+                {
+                    if (isCurrent) currentHead = newNode;
+                    existingSteps.Add(index, newNode.step);
+                    return newNode.step;
+                }
+                current = current.next;
+            }
+            return null;
+        }
+
+        public void RemoveStep(TimelineStep step)
+        {
+            Step current = startHead;
+            while (current != null)
+            {
+                if (current.step.Equals(step))
+                {
+                    if (current == startHead)
+                    {
+                        startHead = current.next;
+                    }
+                    if (current == currentHead)
+                    {
+                        currentHead = startHead;
+                    }
+                    if (current.prev != null) current.prev.next = current.next;
+                    if (current.next != null) current.next.prev = current.prev;
+                }
+                current = current.next;
+            }
+        }
+
+        public void RemoveStep(int index)
+        {
+            Step current = startHead;
+            while (current != null)
+            {
+                if (current.index == index)
+                {
+                    if (current == startHead)
+                    {
+                        startHead = current.next;
+                    }
+                    if (current == currentHead)
+                    {
+                        currentHead = startHead;
+                    }
+                    if (current.prev != null) current.prev.next = current.next;
+                    if (current.next != null) current.next.prev = current.prev;
+                }
+                current = current.next;
+            }
+        }
+
+        public void AddTimelineEvent(TimelineEvent timelineEvent, int stepIndex)
+        {
+            GetOrCreateStep(stepIndex).events.Add(timelineEvent);
+        }
+
+        public void RemoveTimelineEvent(TimelineEvent timelineEvent, int stepIndex)
+        {
+            GetOrCreateStep(stepIndex).events.Remove(timelineEvent);
+        }
+
+        public IEnumerator<TimelineStep> GetEnumerator()
+        {
+            List<TimelineStep> items = new();
+            Step current = startHead;
+            while (current.next != null)
+            {
+                items.Add(current.step);
+                current = current.next;
+            }
+            return items.GetEnumerator();
+        }
+
+        IEnumerator IEnumerable.GetEnumerator()
+        {
+            return GetEnumerator();
+        }
     }
 
     [Serializable]
-    public class InitiativeSpot
+    public class TimelineStep
     {
-        public float timePosition;
-        public Entity binding;
+        public List<TimelineEvent> events = new();
 
-        public InitiativeSpot(Entity binding)
+        public void DoEvents(int dir)
         {
-            Debug.Log(binding.GetStat<Stat_InitiativeSpeed>().Value);
-            Debug.Log(roundLength);
-            timePosition = roundLength * binding.GetStat<Stat_InitiativeSpeed>().Value;
-            this.binding = binding;
-        }
-
-        public InitiativeSpot(InitiativeSpot prev) 
-        {
-            timePosition = roundLength * prev.binding.GetStat<Stat_InitiativeSpeed>().Value + (prev == null ? 0 : prev.timePosition);
-            binding = prev.binding;
+            foreach (TimelineEvent te in events.ToArray())
+            {
+                te.action?.Invoke();
+            }
         }
     }
 
     public List<Timeline> timelines = new();
     public Timeline CurrentTimeline => timelines[0];
-    public Entity CurrentTurn => CurrentTimeline.initiatives[CurrentTimeline.currentTurnIndex].binding;
-    public Entity[] InitiativeOrder => CurrentTimeline.initiatives.Select(x => x.binding).ToArray();
-    private const float roundLength = 6;
-    private const int viewableRounds = 3;
-    private bool progressingToNextTurn;
-
-    private void Start()
+    
+    public void SaveStepState(Action previousState, Action newState, TimelineEventType eventType)
     {
-        foreach(Entity entity in participants)
-        {
-            entity.GetStat<Stat_InitiativeSpeed>().Value = UnityEngine.Random.Range(0.7f, 1.3f);
-        }
-        CalculateNewInitiative(participants.ToArray());
+        CurrentTimeline.AddTimelineEvent(new(previousState, eventType), 0);
+        CurrentTimeline.AddTimelineEvent(new(newState, eventType), 1);
     }
 
-    /// <summary>
-    /// Generate a new initative list
-    /// </summary>
-    public void CalculateNewInitiative(params Entity[] entities)
+    [Button()]
+    public void NextTurn()
     {
-        CurrentTimeline.participatingEntities.Clear();
-        CurrentTimeline.initiatives.Clear();
-        CurrentTimeline.currentTurnIndex = 0;
-        CurrentTimeline.maxInitiativeCount = entities.Length * viewableRounds;
-
-        foreach (Entity entity in entities)
-        {
-            AddSortedInitativeSpot(new InitiativeSpot(entity));
-        }
-        
-        foreach (InitiativeSpot spot in CurrentTimeline.initiatives.ToArray())
-        {
-            CurrentTimeline.participatingEntities.Add(spot.binding);
-            AddSortedInitativeSpot(new InitiativeSpot(spot));
-        }
+        CurrentTimeline.CurrentIndex++;
     }
 
     /// <summary>
     /// Updates the time position of the next turn of the binding object
     /// </summary>
-    public void UpdateInitiative(Entity binding, float speed)
+    /*public void UpdateInitiative(Entity binding, float speed)
     {
         InitiativeSpot[] spots = CurrentTimeline.initiatives.ToArray();
         for (int i = CurrentTimeline.initiatives.Count - 1; i >= 0; i--)
@@ -100,7 +232,7 @@ public class TimeManager : Singleton<TimeManager>
         }
     }
 
-    private void AddSortedInitativeSpot(InitiativeSpot spot)
+    private void AddSortedInitativeSpot()
     {
         bool added = false;
         for (int i = 0; i < CurrentTimeline.initiatives.Count; i++)
@@ -119,26 +251,6 @@ public class TimeManager : Singleton<TimeManager>
     }
 
     // TODO: dynamic speed updating
-    [Button()]
-    public void NextTurn()
-    {
-        if (progressingToNextTurn || CurrentTimeline.initiatives.Count == 0) return;
-
-        AddNewTurn(CurrentTimeline.initiatives[CurrentTimeline.currentTurnIndex].binding);
-        if (CurrentTimeline.currentTurnIndex < CurrentTimeline.maxInitiativeCount / viewableRounds)
-        {
-            CurrentTimeline.currentTurnIndex++;
-        }
-        else
-        {
-            CurrentTimeline.initiatives.RemoveAt(0);
-        }
-        if (CurrentTimeline.currentTurnIndex - 1 >= 0)
-        {
-            progressingToNextTurn = true;
-            StartCoroutine(ProgressToNextTurn(CurrentTimeline.initiatives[CurrentTimeline.currentTurnIndex].timePosition - CurrentTimeline.initiatives[CurrentTimeline.currentTurnIndex - 1].timePosition));
-        }
-    }
 
     private void AddNewTurn(Entity binding)
     {
@@ -163,9 +275,27 @@ public class TimeManager : Singleton<TimeManager>
             yield return null;
         }
         progressingToNextTurn = false;
-    }
+    }*/
+}
 
-    public List<Entity> participants = new();
+[Serializable]
+public class TimelineEvent
+{
+    public int order;
+    public TimelineEventType eventType;
+    public Action action;
+
+    public TimelineEvent(Action action, TimelineEventType eventType, int order = 0)
+    {
+        this.order = order;
+        this.eventType = eventType;
+        this.action = action;
+    }
+}
+
+public enum TimelineEventType
+{
+    Generic, StatChange, Decision
 }
 
 // Keep track of time when -Time Advances- OR reguarly outside of combat when the player performs actions

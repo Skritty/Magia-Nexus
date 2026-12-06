@@ -129,7 +129,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1049986447212139148, guid: 74a78d7506e79c3488337bd428db29ac, type: 3}
       propertyPath: m_Name
-      value: Player Character (2)
+      value: PC3
       objectReference: {fileID: 0}
     - target: {fileID: 1049986447212139148, guid: 74a78d7506e79c3488337bd428db29ac, type: 3}
       propertyPath: m_IsActive
@@ -525,7 +525,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8242698903533705161, guid: 2d5646262f6454f4591d3b475dde7984, type: 3}
       propertyPath: m_Name
-      value: Bandit_Melee (1)
+      value: Bandit 2
       objectReference: {fileID: 0}
     - target: {fileID: 8242698903533705161, guid: 2d5646262f6454f4591d3b475dde7984, type: 3}
       propertyPath: m_IsActive
@@ -791,7 +791,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8242698903533705161, guid: 2d5646262f6454f4591d3b475dde7984, type: 3}
       propertyPath: m_Name
-      value: Bandit_Melee
+      value: Bandit 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -808,7 +808,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1049986447212139148, guid: 74a78d7506e79c3488337bd428db29ac, type: 3}
       propertyPath: m_Name
-      value: Player Character (1)
+      value: PC2
       objectReference: {fileID: 0}
     - target: {fileID: 1049986447212139148, guid: 74a78d7506e79c3488337bd428db29ac, type: 3}
       propertyPath: m_IsActive
@@ -869,7 +869,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1049986447212139148, guid: 74a78d7506e79c3488337bd428db29ac, type: 3}
       propertyPath: m_Name
-      value: Player Character
+      value: PC1
       objectReference: {fileID: 0}
     - target: {fileID: 6405647750605646406, guid: 74a78d7506e79c3488337bd428db29ac, type: 3}
       propertyPath: 'managedReferences[4566530604676678202]'
@@ -886,6 +886,10 @@ PrefabInstance:
     - target: {fileID: 6405647750605646406, guid: 74a78d7506e79c3488337bd428db29ac, type: 3}
       propertyPath: 'managedReferences[8649661438098408346]'
       value: 'Assembly-CSharp ValueContainer`1[[System.Single, mscorlib]]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 6405647750605646406, guid: 74a78d7506e79c3488337bd428db29ac, type: 3}
+      propertyPath: managedReferences[4566530604676678206]._value
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 6405647750605646406, guid: 74a78d7506e79c3488337bd428db29ac, type: 3}
       propertyPath: managedReferences[4566530604676678202].<Value>k__BackingField
@@ -1908,6 +1912,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1390874071}
   - component: {fileID: 1390874070}
+  - component: {fileID: 1390874072}
   m_Layer: 0
   m_Name: Time Manager
   m_TagString: Untagged
@@ -1928,18 +1933,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <UseDontDestroyOnLoad>k__BackingField: 1
-  timelines:
-  - <Time>k__BackingField: 0
-    participatingEntities: []
-    initiatives: []
-    maxInitiativeCount: 0
-    currentTurnIndex: 0
-  participants:
-  - {fileID: 2052208765}
-  - {fileID: 1759669319}
-  - {fileID: 422230008}
-  - {fileID: 970599416}
-  - {fileID: 491188913}
+  timelines: []
 --- !u!4 &1390874071
 Transform:
   m_ObjectHideFlags: 0
@@ -1955,6 +1949,25 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1390874072
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1390874069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7927dcb8ef188649b9941a6b722406e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  participants:
+  - {fileID: 2052208765}
+  - {fileID: 1759669319}
+  - {fileID: 422230008}
+  - {fileID: 970599416}
+  - {fileID: 491188913}
+  startingStep: 0
 --- !u!1 &1446752006
 GameObject:
   m_ObjectHideFlags: 0

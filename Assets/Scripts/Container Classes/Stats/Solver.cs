@@ -6,6 +6,7 @@ using UnityEngine;
 public abstract class Solver<T> : IValueContainer<T>, IModifiable<T>, ISolver<T>, ISerializationCallbackReceiver
 {
     protected T _value;
+    protected Action onValueChanged;
     protected bool changed = true;
 
     [ShowInInspector, FoldoutGroup("@GetType()")]
@@ -22,9 +23,12 @@ public abstract class Solver<T> : IValueContainer<T>, IModifiable<T>, ISolver<T>
         }
         set
         {
+            T oldValue = _value;
             Modifiers.Clear();
             Add(value);
             changed = true;
+            onValueChanged?.Invoke();
+            TimeManager.Instance?.SaveStepState(() => _value = oldValue, () => _value = value, TimelineEventType.StatChange);
         }
     }
 
@@ -82,6 +86,9 @@ public abstract class Solver<T> : IValueContainer<T>, IModifiable<T>, ISolver<T>
         }
         return _value;
     }
+
+    public void SubscribeOnValueChange(Action action) => onValueChanged += action;
+    public void UnsubscribeOnValueChange(Action action) => onValueChanged -= action;
 
     public IModifiable Clone(bool preserveModifiers)
     {

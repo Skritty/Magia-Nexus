@@ -1,5 +1,5 @@
+using System;
 using Sirenix.OdinInspector;
-using UnityEngine;
 
 public abstract class ImmutableContainer<T> : IValueContainer<T>, ISolver<T>
 {
@@ -24,4 +24,7 @@ public abstract class ImmutableContainer<T> : IValueContainer<T>, ISolver<T>
 
     public void AddTo(IModifiable<T> modifiable) => modifiable.Modifiers.Add(this);
     public void RemoveFrom(IModifiable<T> modifiable) => modifiable.Modifiers.Remove(this);
+
+    public void SubscribeOnValueChange(Action action) { }
+    public void UnsubscribeOnValueChange(Action action) { }
 }

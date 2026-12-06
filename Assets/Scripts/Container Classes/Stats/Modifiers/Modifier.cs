@@ -30,6 +30,7 @@ public abstract class Modifier : IValueContainer
         durationModifiers.Clear();
     }
 
+    protected Action onValueChanged;
     public Alignment Alignment { get; protected set; }
     [field: SerializeField, FoldoutGroup("@GetType()")]
     public int MaxStacks { get; protected set; }
@@ -54,6 +55,9 @@ public abstract class Modifier : IValueContainer
 
     public abstract void AddToStatTag(object boundObject);
     public abstract void RemoveFromStatTag(object boundObject);
+
+    public void SubscribeOnValueChange(Action action) => onValueChanged += action;
+    public void UnsubscribeOnValueChange(Action action) => onValueChanged -= action;
 }
 
 [Serializable]
@@ -62,7 +66,18 @@ public class Modifier<T> : Modifier, IValueContainer<T>
     [field: SerializeReference, FoldoutGroup("@GetType()")]
     public IModifiable<T> StatTag { get; set; }
     [field: SerializeReference, FoldoutGroup("@GetType()")]
-    public virtual T Value { get; set; }
+    private T _value;
+    public T Value
+    {
+        get => _value;
+        set
+        {
+            T oldValue = _value;
+            _value = value;
+            onValueChanged?.Invoke();
+            TimeManager.Instance?.SaveStepState(() => _value = oldValue, () => _value = value, TimelineEventType.StatChange);
+        }
+    }
     public List<IValueContainer<T>> Modifiers => null;
     
 
